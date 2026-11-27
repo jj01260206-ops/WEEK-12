@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>航運行政人員 MS Excel 基礎資料前處理操作手冊 | 互動式簡報</title>
+  <style>
+    :root {
+      --primary: #0f2240;
+      --primary-light: #1e3a8a;
+      --secondary: #059669;
+      --accent: #0284c7;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #0f172a;
+      --slide-bg: #ffffff;
+      --card-bg: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Bar */
+    header.deck-header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      font-size: 24px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #38bdf8;
+    }
+    .btn-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+    .btn-success {
+      background: #059669;
+      border-color: #059669;
+    }
+    .btn-success:hover {
+      background: #047857;
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Slide Stage */
+    main.stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .slide-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: var(--slide-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      padding: 20px 36px 12px;
+      border-bottom: 2px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slide-category {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .slide-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .slide-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    /* Slide Body Content */
+    .slide-body {
+      flex: 1;
+      padding: 24px 36px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Visual Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      height: 100%;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title.blue { color: #0284c7; }
+    .card-title.green { color: #059669; }
+    .card-title.orange { color: #d97706; }
+    .card-title.red { color: #dc2626; }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.6;
+    }
+    ul.check-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul.check-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 8px;
+    }
+    ul.check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #059669;
+      font-weight: bold;
+    }
+
+    .img-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .img-box img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.2s;
+    }
+    .img-box:hover img {
+      transform: scale(1.02);
+    }
+    .img-caption {
+      font-size: 12px;
+      color: #64748b;
+      padding: 6px;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Code & Formula Box */
+    .formula-badge {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Consolas', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-block;
+      border-left: 4px solid #10b981;
+    }
+
+    /* Table styling */
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .slide-table th {
+      background: #0f2240;
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+    }
+    .slide-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .slide-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .slide-table tr:hover td {
+      background: #f1f5f9;
+    }
+
+    /* Cover Slide Specifics */
+    .cover-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+      gap: 20px;
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    }
+    .cover-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 6px 16px;
+      border-radius: 30px;
+      letter-spacing: 1px;
+    }
+    .cover-title {
+      font-size: 38px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+      max-width: 850px;
+    }
+    .cover-subtitle {
+      font-size: 18px;
+      color: #059669;
+      font-weight: 600;
+      max-width: 700px;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    /* Footer Navigation */
+    footer.deck-footer {
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .key-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #38bdf8;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Modal / Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-overlay.active {
+      display: flex;
+    }
+    .drawer-content {
+      background: #fff;
+      width: 90%;
+      max-width: 900px;
+      max-height: 85vh;
+      border-radius: 16px;
+      padding: 28px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .toc-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #f8fafc;
+    }
+    .toc-card:hover {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+    .toc-card.active {
+      border-color: #059669;
+      background: #ecfdf5;
+      font-weight: bold;
+    }
+    .toc-num {
+      font-size: 11px;
+      color: #0284c7;
+      font-weight: 700;
+    }
+    .toc-title {
+      font-size: 13px;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+
+    /* Data Explorer Slide Styles */
+    .data-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .data-input {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .data-table-container {
+      flex: 1;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      max-height: 380px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .slide-wrapper { aspect-ratio: auto; min-height: 600px; }
+      .cover-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="deck-header">
+    <div class="brand">
+      <div class="brand-icon">🚢</div>
+      <div>
+        <div class="brand-title">航運行政人員 MS Excel 基礎資料前處理操作手冊</div>
+        <div class="brand-sub">航運初學者必備 · 提單/航線/貨櫃/運費資料清洗完全指南</div>
+      </div>
+    </div>
+    <div class="deck-controls">
+      <button class="btn" onclick="openDrawer()">📑 章節目錄</button>
+      <button class="btn" id="btnAutoplay" onclick="toggleAutoplay()">▶ 自動播放</button>
+      <button class="btn btn-primary" onclick="toggleFullScreen()">⛶ 全螢幕</button>
+      <a href="航運行政人員Excel基礎資料前處理操作手冊.docx" class="btn btn-success" download>📥 下載 Word 手冊</a>
+      <a href="航運行政人員Excel基礎資料前處理教學.pptx" class="btn btn-primary" download>📥 下載 PPTX</a>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Stage -->
+  <main class="stage">
+    <div class="slide-wrapper" id="slideWrapper">
+      <!-- Dynamic slide content injected by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <span>切換快捷鍵：<span class="key-badge">←</span> <span class="key-badge">→</span> 翻頁</span>
+      <span><span class="key-badge">Space</span> 下一張</span>
+      <span><span class="key-badge">F</span> 全螢幕</span>
+      <span><span class="key-badge">Esc</span> 退出目錄</span>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn" onclick="prevSlide()">◀ 上一張</button>
+      <button class="btn btn-primary" onclick="nextSlide()">下一張 ▶</button>
+    </div>
+  </footer>
+
+  <!-- Drawer Modal -->
+  <div class="drawer-overlay" id="drawerModal" onclick="closeDrawer(event)">
+    <div class="drawer-content" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <h2>📑 簡報章節目錄索引 (Slide Navigator)</h2>
+        <button class="btn" onclick="closeDrawer()">✕ 關閉</button>
+      </div>
+      <div class="drawer-grid" id="tocGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 投影片資料定義 (共 22 張深度投影片)
+    const slides = [
+      // Slide 1: 封面
+      {
+        category: "Course Overview",
+        title: "航運行政人員 MS Excel 基礎資料前處理操作手冊",
+        render: () => `
+          <div class="cover-body">
+            <span class="cover-badge">MS EXCEL 365 / 2021 · 航運初學者基礎專題</span>
+            <h1 class="cover-title">航運行政人員 MS Excel<br>基礎資料前處理操作手冊</h1>
+            <p class="cover-subtitle">—— 從髒資料到高價值航運決策分析的標準化作業指引</p>
+            <div class="cover-meta">
+              <span>🎯 受眾：海運承攬、船務、報關行行政人員</span>
+              <span>📦 實戰：30 筆示範檔 + 300 筆多情境練習題</span>
+              <span>📅 版本：2026 年 11 月正式版</span>
+            </div>
+            <div style="margin-top: 15px; display: flex; gap: 12px;">
+              <button class="btn btn-primary" style="font-size: 15px; padding: 10px 24px;" onclick="nextSlide()">開始學習簡報 ▶</button>
+              <button class="btn" style="color: #0f172a; border-color: #cbd5e1;" onclick="goToSlide(21)">🔍 瀏覽 300 筆互動資料庫</button>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 2: 課程目錄架構
+      {
+        category: "Agenda",
+        title: "六大核心單元與學習地圖",
+        render: () => `
+          <div class="grid-3" style="height: 100%;">
+            <div class="card" onclick="goToSlide(2)" style="cursor: pointer;">
+              <div class="card-title blue">第 1 章 · Excel 核心操作介面</div>
+              <p>認識功能區、名稱方塊、資料編輯列與狀態列，掌握航運必備 10 大黃金快捷鍵。</p>
+            </div>
+            <div class="card" onclick="goToSlide(4)" style="cursor: pointer;">
+              <div class="card-title green">第 2 章 · 資料前處理核心常識</div>
+              <p>剖析航運髒資料成因與企業代價，掌握六大檢核維度與 RawData 備份不可逆第一鐵律。</p>
+            </div>
+            <div class="card" onclick="goToSlide(7)" style="cursor: pointer;">
+              <div class="card-title orange">第 3 章 · 30 筆示範實戰演練</div>
+              <p>TRIM、UPPER、資料剖析拆解櫃號、刪除重複提單、DATEVALUE 日期轉換與 IFERROR 防錯。</p>
+            </div>
+            <div class="card" onclick="goToSlide(15)" style="cursor: pointer;">
+              <div class="card-title red">第 4 章 · 300 筆情境題庫攻略</div>
+              <p>全球 10 大航商與 20 大樞紐港情境演練，8 步解題 SOP 與樞紐分析交叉核算。</p>
+            </div>
+            <div class="card" onclick="goToSlide(18)" style="cursor: pointer;">
+              <div class="card-title blue">第 5 章 · 標準作業程序 (SOP)</div>
+              <p>建立前處理八步檢核清單，並在輸入端建立【資料驗證 (Data Validation)】源頭防呆防線。</p>
+            </div>
+            <div class="card" onclick="goToSlide(20)" style="cursor: pointer;">
+              <div class="card-title green">第 6 章 · 國際標準與下載專區</div>
+              <p>引註 ISO 6346 與 UN/LOCODE 國際規範，提供 Word/PPTX/Excel 電子檔一鍵下載。</p>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 3: 介面導覽
+      {
+        category: "Chapter 1: Interface",
+        title: "Excel 操作介面五大核心作業區導覽",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig1_excel_interface.png" alt="Excel 介面圖">
+              <div class="img-caption">【圖 1】Excel 操作介面導覽與資料前處理關鍵作業區</div>
+            </div>
+            <div class="card">
+              <div class="card-title blue">航運行政必備五大核心區塊</div>
+              <ul class="check-list">
+                <li><strong>快速存取工具列：</strong>務必常駐【復原 Ctrl+Z】，防止大量清洗時誤刪資料。</li>
+                <li><strong>功能區 Ribbon：</strong>前處理三大王牌為【常用】（格式/尋找）、【公式】（文字與日期函數）與【資料】（剖析/刪除重複）。</li>
+                <li><strong>名稱方塊與編輯列：</strong>檢視儲存格底層真實資料（辨識是否為文字型日期或帶空白）。</li>
+                <li><strong>試算表網格：</strong>嚴格遵守二維扁平化表格規範，第一列標題，禁止合併儲存格！</li>
+                <li><strong>工作表標籤與狀態列：</strong>建立 RawData 與 CleanData 標籤，狀態列即時核算筆數與金額。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 4: 快捷鍵
+      {
+        category: "Chapter 1: Productivity",
+        title: "航運行政人員必背 10 大黃金快捷鍵",
+        render: () => `
+          <table class="slide-table">
+            <thead>
+              <tr>
+                <th style="width: 130px;">快捷鍵</th>
+                <th>功能說明</th>
+                <th>航運行政實務應用情境</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + A</span></td><td>全選連續資料區塊</td><td>快速框選整份 300 筆提單資料以進行批次設定或複製</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + Shift + ↓</span></td><td>快速選取至該欄最後一筆</td><td>快速選定整欄 300 筆提單號或運費，無需辛苦滾動滑鼠滾輪</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + H</span></td><td>開啟【尋找與取代】</td><td>批次將貨物毛重中的文字 'KGS' 或運費 '$' 一鍵替換為空白</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + G (F5)</span></td><td>開啟【特殊目標】</td><td>快速選取全工作表所有空白儲存格 (Blanks)</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + Enter</span></td><td>多選儲存格同時輸入相同內容</td><td>搭配特殊目標，一秒為所有空白備註填入 '無特殊備註'</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + E</span></td><td>快速填入 (Flash Fill)</td><td>AI 樣式辨識，從複合資訊中一秒分離出貨櫃號碼</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + 1</span></td><td>開啟【儲存格格式】</td><td>快速進入自訂格式，設定日期為 'yyyy-mm-dd' 或運費為貨幣格式</td></tr>
+              <tr><td><span class="formula-badge" style="padding: 2px 8px;">Ctrl + Alt + V</span></td><td>開啟【選擇性貼上】</td><td>完成 TRIM/DATEVALUE 運算後，選擇【值】固化數據去除動態公式</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+
+      // Slide 5: 髒資料成因與代價
+      {
+        category: "Chapter 2: Concepts",
+        title: "航運「髒資料 (Dirty Data)」成因與企業代價",
+        render: () => `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title red">髒資料三大核心成因</div>
+              <ul class="check-list">
+                <li><strong>跨系統與 EDI 介接斷層：</strong>船公司、海關、港口碼頭與內部 ERP 傳輸時常產生不可見字元、斷行符或文字型數字。</li>
+                <li><strong>人工登打習慣差異：</strong>港口簡寫、大小寫混雜、誤敲空格，將櫃號與尺寸混打於同格（如 'EMCU1234567-40HC'）。</li>
+                <li><strong>業務變更產生冗餘：</strong>訂艙取消、換單（Switch B/L）或併櫃傳輸引發的重複提單未被剔除。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title orange">忽視前處理的企業致命代價</div>
+              <ul class="check-list">
+                <li><strong>重複請款與虛增營收：</strong>重複提單會使樞紐分析表運費重複計算 2 倍！</li>
+                <li><strong>VLOOKUP 查無資料：</strong>前後隱形空白導致公式報錯 #N/A，耽誤報關放行。</li>
+                <li><strong>船舶配載重心失衡：</strong>毛重夾帶 'KGS' 導致 =SUM() 漏計數百噸，引發航行安全風險。</li>
+                <li><strong>留滯天數 (Demurrage) 漏計：</strong>非標準日期無法相減，產生巨額滯港爭議款。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 6: 六大檢核維度
+      {
+        category: "Chapter 2: Quality Dimensions",
+        title: "資料品質檢核的六大核心維度",
+        render: () => `
+          <div class="img-box" style="margin-bottom: 12px;">
+            <img src="images/fig2_pipeline_workflow.png" alt="資料前處理流程">
+            <div class="img-caption">【圖 2】航運事務資料前處理標準化流程（5 大核心維度 Pipeline）</div>
+          </div>
+          <div class="grid-3">
+            <div class="card"><div class="card-title blue">1. 完整性</div><p>檢查提單號、毛重、貨態有無缺失；排查 N/A 與空白。</p></div>
+            <div class="card"><div class="card-title green">2. 唯一性</div><p>提單號 (B/L No.) 在航次中必須唯一，杜絕重複登記。</p></div>
+            <div class="card"><div class="card-title orange">3. 一致性</div><p>港口代碼統一為 5 碼大寫，船名統一為首字大寫。</p></div>
+            <div class="card"><div class="card-title red">4. 正確性</div><p>排查負毛重 (-500kg) 與負運費，修正物理異常。</p></div>
+            <div class="card"><div class="card-title blue">5. 可解析性</div><p>櫃號與櫃型必須拆分，維持欄位不可再分割之原子性。</p></div>
+            <div class="card"><div class="card-title green">6. 時效合規</div><p>統一為 ISO 8601 (yyyy-mm-dd) 真實日期序列值。</p></div>
+          </div>
+        `
+      },
+
+      // Slide 7: 備份黃金準則
+      {
+        category: "Chapter 2: Data Protection",
+        title: "前處理第一鐵律：不可逆操作與原始備份原則",
+        render: () => `
+          <div class="card" style="border-left: 6px solid #dc2626; padding: 24px; background: #fff5f5;">
+            <div class="card-title red" style="font-size: 20px;">⚠️ 航運資料前處理第一鐵律：絕對禁止直接修改原始 RawData</div>
+            <p style="font-size: 15px; margin-top: 10px; color: #7f1d1d; line-height: 1.8;">
+              在 Excel 中執行<strong>【刪除重複項】、【資料剖析】</strong>或<strong>【尋找與取代】</strong>皆屬於直接改動底層儲存格的不可逆操作。一旦存檔退出，歷史紀錄將無法挽回！
+            </p>
+          </div>
+          <div class="grid-3" style="margin-top: 10px;">
+            <div class="card">
+              <div class="card-title blue">步驟 1：建立複本</div>
+              <p>滑鼠右鍵點擊工作表標籤 -> 選擇【移動或複製】 -> 務必勾選<strong>【建立複本】</strong>。</p>
+            </div>
+            <div class="card">
+              <div class="card-title green">步驟 2：規範命名</div>
+              <p>新工作表重命名為 <strong>CleanData_清洗完成</strong>，所有操作均在新表執行。</p>
+            </div>
+            <div class="card">
+              <div class="card-title orange">步驟 3：稽核留痕</div>
+              <p>原始 <strong>RawData</strong> 工作表設定唯讀或隱藏保護，作為隨時稽核查驗的基準線。</p>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 8: 30筆示範資料診斷
+      {
+        category: "Chapter 3: 30 Records Demo",
+        title: "30 筆示範資料：原始髒資料全貌檢視",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig3_raw_data_30.png" alt="30筆原始髒資料">
+              <div class="img-caption">【圖 3】30筆航運示範資料原始髒資料檢視（標註 6 大典型資料缺陷）</div>
+            </div>
+            <div class="card">
+              <div class="card-title red">30 筆示範檔 6 大典型缺陷診斷</div>
+              <ul class="check-list">
+                <li><strong>提單號碼：</strong>前後含空白（如 ' WHL1098230 '）、小寫字、第 1/2/30 列完全重複。</li>
+                <li><strong>港口代碼：</strong>大小寫混合（'twkhh' 與 'TWKHH'）且帶無效空格。</li>
+                <li><strong>船名航次：</strong>缺乏統一規範（'ever given / 042w' 需轉首字大寫）。</li>
+                <li><strong>櫃號尺寸：</strong>'EMCU1234567-40HC' 混為一欄未拆解。</li>
+                <li><strong>毛重雜質：</strong>帶 ' KGS' 與 'kg'，出現 'N/A' 與負值 '-500.00'。</li>
+                <li><strong>異構日期與運費：</strong>混合使用點號/斜線/倒序；運費帶 '$' 且出現負值。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 9: TRIM & UPPER
+      {
+        category: "Chapter 3: Demo Step 1",
+        title: "示範實戰 1：TRIM 與 UPPER/PROPER 清理文字",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig4_trim_upper_clean.png" alt="TRIM UPPER 函數清理">
+              <div class="img-caption">【圖 4】文字清理實戰：使用 TRIM、UPPER、PROPER 函數清除空格並統一大小寫</div>
+            </div>
+            <div class="card">
+              <div class="card-title blue">核心函數公式解析</div>
+              <p><strong>1. 清除提單前後空白轉大寫：</strong></p>
+              <div class="formula-badge">=TRIM(UPPER(B2))</div>
+              <p style="margin-top: 8px;"><strong>2. 港口代碼轉國際 5 碼大寫：</strong></p>
+              <div class="formula-badge">=UPPER(TRIM(D2))</div>
+              <p style="margin-top: 8px;"><strong>3. 船名航次轉英文字首大寫：</strong></p>
+              <div class="formula-badge">=PROPER(TRIM(C2))</div>
+              <div class="card" style="background: #ecfdf5; border-color: #10b981; margin-top: 10px;">
+                <strong style="color: #065f46;">⭐ 貼上為值重要步驟：</strong>
+                <p style="font-size: 12px; color: #047857;">運算完成後，全選新欄位按 Ctrl+C，在原欄位按滑鼠右鍵選擇【貼上為值 (Paste as Values)】，固化為純文字，避免刪除輔助欄時產生 #REF! 錯誤。</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 10: 資料剖析拆分櫃號
+      {
+        category: "Chapter 3: Demo Step 2",
+        title: "示範實戰 2：資料剖析 (Text to Columns) 拆解櫃號與尺寸",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig6_text_to_columns.png" alt="資料剖析">
+              <div class="img-caption">【圖 6】結構重組實戰：使用 Excel 資料剖析將複合櫃號拆分為標準櫃號與櫃型</div>
+            </div>
+            <div class="card">
+              <div class="card-title green">資料剖析 4 步驟操作精要</div>
+              <ul class="check-list">
+                <li><strong>Step 1 插入空欄保護：</strong>在【CNTR_Info】右側先插入 1 欄空白欄，防止剖析後的櫃型蓋過右側毛重欄位。</li>
+                <li><strong>Step 2 啟動精靈：</strong>選取整欄資料 -> 點擊【資料】頁籤 ->【資料剖析】。</li>
+                <li><strong>Step 3 設定分隔符號：</strong>第一步選【分隔符號】；第二步勾選【其他】並輸入連字號減號【 - 】（若為斜線則輸入 / ）。</li>
+                <li><strong>Step 4 完成拆解：</strong>點擊完成！一欄複合資料瞬間完美拆為標準 11 碼櫃號與 4 碼 ISO 櫃型（40HC/20GP）。</li>
+              </ul>
+              <p style="font-size: 13px; color: #0284c7;"><strong>💡 替代方案：</strong>在右側新欄輸入第一個範例 'EMCU1234567' 後，按快捷鍵 <strong>Ctrl + E (快速填入)</strong>，AI 自動填滿整欄！</p>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 11: 刪除重複項
+      {
+        category: "Chapter 3: Demo Step 3",
+        title: "示範實戰 3：刪除重複項 (Remove Duplicates) 精確去重",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig7_remove_duplicates.png" alt="刪除重複項">
+              <div class="img-caption">【圖 7】剔除重複提單：使用「刪除重複項」確保每筆航運提單訂單唯一無二</div>
+            </div>
+            <div class="card">
+              <div class="card-title orange">業務主鍵 (Primary Key) 去重關鍵技巧</div>
+              <p>示範檔中第 1 筆、第 2 筆與第 30 筆提單號均為 WHL1098230。</p>
+              <ul class="check-list">
+                <li><strong>選取範圍：</strong>選取完成文字標準化後的整份表格（A1:L31）。</li>
+                <li><strong>啟動工具：</strong>點擊功能區【資料】頁籤 ->【刪除重複項】。</li>
+                <li><strong>關鍵避坑技巧：</strong>對話框預設勾選全欄位，<strong>務必先點擊【取消全選】，然後僅勾選【提單號碼 (B/L No.)】！</strong></li>
+                <li><strong>原因：</strong>若全選所有欄位，只要第 2 筆的備註稍有不同，Excel 就會判定為相異資料而無法剔除！唯有勾選業務主鍵才能精確去重。</li>
+              </ul>
+              <div class="formula-badge">執行結果：精準移除 2 個重複項，保留 28 筆唯一有效提單！</div>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 12: 日期標準化
+      {
+        category: "Chapter 3: Demo Step 4",
+        title: "示範實戰 4：DATEVALUE 與 SUBSTITUTE 統一標準日期",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig5_datevalue_text.png" alt="日期標準化">
+              <div class="img-caption">【圖 5】異構日期前處理：使用 SUBSTITUTE 與 DATEVALUE 統一轉為標準 ISO 日期</div>
+            </div>
+            <div class="card">
+              <div class="card-title blue">異構日期萬能轉換公式</div>
+              <p><strong>1. 帶小數點日期（2026.11.05）：</strong></p>
+              <div class="formula-badge">=DATEVALUE(SUBSTITUTE(H2, ".", "/"))</div>
+              <p style="font-size: 12px; color: #64748b; margin-top: 4px;">先將點號替換為斜線，DATEVALUE 轉為真實日期序列，按 Ctrl+1 設定格式為【yyyy-mm-dd】。</p>
+
+              <p style="margin-top: 10px;"><strong>2. 純 8 碼數字日期（20261107）：</strong></p>
+              <div class="formula-badge">=DATE(LEFT(H5,4), MID(H5,5,2), RIGHT(H5,2))</div>
+
+              <div class="card" style="background: #f0fdf4; border-color: #22c55e; margin-top: 12px;">
+                <strong style="color: #15803d;">🚀 航運業務效益：</strong>
+                <p style="font-size: 12px; color: #166534;">日期標準化後，即可直接計算【航程天數 = ETA - ETD】或【留滯天數 (Demurrage) = 還空櫃日 - 提櫃日】，精確掌握超期延滯費！</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 13: 數值清洗與防錯
+      {
+        category: "Chapter 3: Demo Step 5",
+        title: "示範實戰 5：VALUE 與 IFERROR 排除文字型運費與負值",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig9_value_iferror_freight.png" alt="數值清洗與防錯">
+              <div class="img-caption">【圖 9】數值清洗與防錯：使用 VALUE、SUBSTITUTE 與 IF 排除負值與文字型運費</div>
+            </div>
+            <div class="card">
+              <div class="card-title red">文字數值純化與防錯三部曲</div>
+              <p><strong>1. 剔除毛重單位文字（KGS/kg）轉真數值：</strong></p>
+              <div class="formula-badge">=VALUE(TRIM(SUBSTITUTE(SUBSTITUTE(UPPER(G2),"KGS",""),"KG","")))</div>
+
+              <p style="margin-top: 10px;"><strong>2. 清除運費貨幣符號與千分位逗號：</strong></p>
+              <div class="formula-badge">=VALUE(SUBSTITUTE(SUBSTITUTE(J2, "$", ""), ",", ""))</div>
+
+              <p style="margin-top: 10px;"><strong>3. 異常值與錯誤防呆（負數或錯誤歸零）：</strong></p>
+              <div class="formula-badge">=IFERROR(IF(VALUE(J2) &lt; 0, 0, VALUE(J2)), 0)</div>
+              <p style="font-size: 12px; color: #dc2626; margin-top: 4px;">避免物理異常負重量影響船舶配載，防止運費加總發生 #VALUE! 錯誤。</p>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 14: 空值填補
+      {
+        category: "Chapter 3: Demo Step 6",
+        title: "示範實戰 6：特殊目標 (Go To Special) 與 Ctrl+Enter 填補空格",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig8_goto_special_blanks.png" alt="特殊目標填補空格">
+              <div class="img-caption">【圖 8】空值批次填補：使用「特殊目標：空格」+ Ctrl+Enter 一秒填補遺漏值</div>
+            </div>
+            <div class="card">
+              <div class="card-title green">航運行政三步神技實戰</div>
+              <ul class="check-list">
+                <li><strong>第一步 選取欄位範圍：</strong>框選【備註】整欄資料（L2:L29）。</li>
+                <li><strong>第二步 快捷鍵呼叫特殊目標：</strong>按下鍵盤 <strong>Ctrl + G</strong>（或 F5） -> 點擊【特殊】 -> 勾選【空格】 -> 點擊確定。全表所有空白儲存格同時被高亮選中！</li>
+                <li><strong>第三步 輸入預設值：</strong>雙手離開滑鼠，直接輸入文字『無特殊備註』，按下組合鍵 <strong>Ctrl + Enter</strong>！</li>
+              </ul>
+              <div class="formula-badge" style="border-left-color: #0284c7;">效益：一秒填滿數百空格，徹底消除報表中的 (空白) 分類！</div>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 15: 30筆清洗成果
+      {
+        category: "Chapter 3: Results",
+        title: "30 筆示範資料清理前後成果對照",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig10_cleaned_data_30.png" alt="清洗完成標準資料">
+              <div class="img-caption">【圖 10】前處理完成：30 筆航運示範資料標準化清洗後全貌</div>
+            </div>
+            <div class="card">
+              <div class="card-title green">前處理完成指標稽核成果</div>
+              <ul class="check-list">
+                <li><strong>總筆數核對：</strong>原始 30 筆 -> 剔除 2 筆重複 -> 標準 28 筆有效訂單。</li>
+                <li><strong>欄位原子性：</strong>櫃號與櫃型成功分割，可直接依 20GP/40HC 進行統計。</li>
+                <li><strong>總運費收入：</strong>=SUM(K2:K29) 正常運算，精確產出總收入 <strong>$59,120.00</strong>。</li>
+                <li><strong>總裝載毛重：</strong>=SUM(H2:H29) 正常加總，得出精確總重量 <strong>529,820.50 kg</strong>。</li>
+                <li><strong>航程天數運算：</strong>日期轉序列值後，=J2-I2 完全支持日期減法運算，無任何 #VALUE! 錯誤。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 16: 300筆題庫架構
+      {
+        category: "Chapter 4: 300 Cases Practice",
+        title: "300 筆多情境航運實戰題庫架構",
+        render: () => `
+          <div class="grid-2">
+            <div class="img-box">
+              <img src="images/fig11_practice_300_overview.png" alt="300筆實戰練習檔">
+              <div class="img-caption">【圖 11】300筆實戰練習題架構：全球 10 大航商、複合航線與多情境挑戰</div>
+            </div>
+            <div class="card">
+              <div class="card-title blue">300 筆實戰情境資料庫維度</div>
+              <ul class="check-list">
+                <li><strong>10 大全球航商：</strong>EMC 長榮、WHL 萬海、ONE 海洋網聯、MSK 馬士基、CMA 達飛、HLC 赫伯羅特、YML 陽明、OOCL、HMM、ZIM。</li>
+                <li><strong>20 大樞紐港口：</strong>亞洲 10 大起運港（TWKHH, CNSHA, SGSIN...）與歐美 10 大目的港（USLAX, DEHAM, NLRTM, USNYC...）。</li>
+                <li><strong>6 種主要櫃型：</strong>20GP, 40GP, 40HC, 45HC, 20RF/40RF 冷凍櫃。</li>
+                <li><strong>髒資料分佈：</strong>埋設 5 筆隱蔽重複提單、65 筆異構日期、48 筆帶單位毛重與 30 筆空白備註。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 17: 300筆解題SOP
+      {
+        category: "Chapter 4: Solution Guide",
+        title: "300 筆實戰任務解題 SOP 步驟詳解",
+        render: () => `
+          <table class="slide-table">
+            <thead>
+              <tr>
+                <th style="width: 140px;">任務步驟</th>
+                <th>使用功能 / 函數公式</th>
+                <th>預期清洗成果與通關標準</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Task 1 備份複本</strong></td><td>工作表標籤 -> 移動或複製 -> 建立複本</td><td>新表命名為 Practice_Cleaned，確保 RawData 完整</td></tr>
+              <tr><td><strong>Task 2 提單號修復</strong></td><td>=TRIM(UPPER(Booking_BL))</td><td>清除前後空格，全數轉為大寫標準提單碼</td></tr>
+              <tr><td><strong>Task 3 船名港口</strong></td><td>=PROPER(TRIM(Vessel)) / =UPPER(Port)</td><td>船名轉字首大寫，港口統一為 UN/LOCODE 5 碼大寫</td></tr>
+              <tr><td><strong>Task 4 櫃號剖析</strong></td><td>資料 -> 資料剖析 -> 分隔符號選 - 與 /</td><td>拆分為 Container No 與 Type 兩欄獨立欄位</td></tr>
+              <tr><td><strong>Task 5 剔除重複</strong></td><td>資料 -> 刪除重複項 -> 僅勾選 Booking_BL</td><td>精準剔除 5 筆重複訂單，總筆數由 300 變為 295 筆</td></tr>
+              <tr><td><strong>Task 6 數值除錯</strong></td><td>=IFERROR(IF(VALUE(...)&lt;0, 0, val), 0)</td><td>清除 KGS/$, 負值與 N/A 歸零並標註待查</td></tr>
+              <tr><td><strong>Task 7 日期統一</strong></td><td>資料剖析日期精靈 (YMD) 或 =DATEVALUE</td><td>統一為 yyyy-mm-dd ISO 8601 標準日期序列</td></tr>
+              <tr><td><strong>Task 8 空值填補</strong></td><td>Ctrl+G -> 特殊目標 -> 空格 -> Ctrl+Enter</td><td>空白狀態補為 'Pending'，空白備註補為 '無特殊備註'</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+
+      // Slide 18: 成果核算
+      {
+        category: "Chapter 4: Verification",
+        title: "實戰成果查核指標與樞紐分析交叉核算",
+        render: () => `
+          <div class="grid-3" style="height: 100%;">
+            <div class="card" style="border-top: 4px solid #0284c7;">
+              <div class="card-title blue">指標 1：總記錄數核算</div>
+              <p style="font-size: 28px; font-weight: 800; color: #0284c7; margin: 10px 0;">295 筆</p>
+              <p>樞紐分析表列標籤放【Carrier】，值放【Count of Booking_BL】，總筆數精確等於 295 筆（原 300 筆減去 5 筆重複）。</p>
+            </div>
+            <div class="card" style="border-top: 4px solid #059669;">
+              <div class="card-title green">指標 2：總運費營收核算</div>
+              <p style="font-size: 28px; font-weight: 800; color: #059669; margin: 10px 0;">~$600,000</p>
+              <p>值放【Sum of Freight_USD】，剔除貨幣符號後加總落在正常區間，無任何 #VALUE! 報錯。</p>
+            </div>
+            <div class="card" style="border-top: 4px solid #d97706;">
+              <div class="card-title orange">指標 3：單櫃平均載重</div>
+              <p style="font-size: 28px; font-weight: 800; color: #d97706; margin: 10px 0;">18,500 kg</p>
+              <p>各航商之平均單櫃載重介於 16,000 至 20,000 kg，負值均已排除，符合物理常理。</p>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 19: SOP 與最佳實踐
+      {
+        category: "Chapter 5: Best Practices",
+        title: "航運行政資料規範化標準作業程序 (SOP)",
+        render: () => `
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title blue">航運資料前處理八步通關 SOP</div>
+              <ul class="check-list">
+                <li><strong>Step 1 備份防護：</strong>開檔立即另存副本加註日期版號。</li>
+                <li><strong>Step 2 結構審視：</strong>取消合併儲存格，確立單一標題列。</li>
+                <li><strong>Step 3 隱形除錯：</strong>對所有文字代碼執行 =TRIM()。</li>
+                <li><strong>Step 4 大小寫統一：</strong>國際代碼 =UPPER()，船名 =PROPER()。</li>
+                <li><strong>Step 5 單一原子性：</strong>使用資料剖析拆解複合資訊。</li>
+                <li><strong>Step 6 唯一性去重：</strong>依據提單號業務主鍵執行刪除重複項。</li>
+                <li><strong>Step 7 型態正規化：</strong>數值去單位，日期設 yyyy-mm-dd。</li>
+                <li><strong>Step 8 空值與防呆：</strong>特殊目標補齊預設值。</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title green">輸入端防呆防線：資料驗證 (Data Validation)</div>
+              <p><strong>最佳的前處理，就是在輸入源頭阻止髒資料產生！</strong></p>
+              <ul class="check-list" style="margin-top: 10px;">
+                <li><strong>港口代碼清單限制：</strong>選取 POL 欄 ->【資料驗證】-> 允許【清單】-> 輸入『TWKHH, TWKEL, TWTXG, CNSHA』，僅能由下拉選單選取！</li>
+                <li><strong>數值防呆：</strong>毛重與運費設定允許【小數】，條件設定【大於或等於 0】，徹底封殺負值輸入。</li>
+                <li><strong>提單號長度防呆：</strong>設定允許【文字長度】介於 10 到 15 碼，防止漏打。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // Slide 20: 參考文獻
+      {
+        category: "Chapter 6: References",
+        title: "參考文獻與國際標準規範",
+        render: () => `
+          <div class="card" style="height: 100%; justify-content: space-around;">
+            <p><strong>1. ISO 6346:2022</strong> - Freight containers — Coding, identification and marking. Geneva: International Organization for Standardization.（國際貨櫃編號與尺寸代碼標準）</p>
+            <p><strong>2. UN/LOCODE (2024)</strong> - United Nations Code for Trade and Transport Locations. Geneva: UNECE.（聯合國國際港口及地點 5 碼標準清單）</p>
+            <p><strong>3. Microsoft Excel Official Documentation (2024)</strong> - Functions: TRIM, UPPER, PROPER, SUBSTITUTE, DATEVALUE, TEXT, VALUE. Redmond: Microsoft Support.</p>
+            <p><strong>4. FIATA Digital Standards (2022)</strong> - FIATA Model Rules for Freight Forwarding Services and Digital Document Standards. Zurich: FIATA.</p>
+            <p><strong>5. 交通部航港局 (2024)</strong> - 航港單一窗口服務平臺 (MTNet) 海運進出口報關與貨櫃動態標準資料交換規範手冊. 台北: 交通部.</p>
+            <p><strong>6. DAMA-DMBOK (2017)</strong> - Data Management Body of Knowledge (2nd Edition). Technics Publications.（資料品質六大核心維度理論架構）</p>
+          </div>
+        `
+      },
+
+      // Slide 21: 互動式資料查驗台
+      {
+        category: "Interactive Dataset Explorer",
+        title: "互動式航運資料查驗台 (Data Explorer)",
+        render: () => `
+          <div class="data-controls">
+            <button class="btn btn-primary" id="btnTab30" onclick="switchDataTab('30')">30 筆示範檔 (CleanData)</button>
+            <button class="btn" id="btnTab300" onclick="switchDataTab('300')">300 筆實戰練習檔</button>
+            <input type="text" id="dataSearchInput" class="data-input" placeholder="🔍 輸入關鍵字搜尋 (提單號 / 船名 / 港口 / 船公司)..." oninput="filterData()">
+            <span id="dataCountBadge" style="font-size: 13px; font-weight: bold; color: #0284c7;">載入中...</span>
+          </div>
+          <div class="data-table-container" id="dataTableContainer">
+            <p style="padding: 20px; text-align: center; color: #64748b;">正在載入資料集中...</p>
+          </div>
+        `
+      },
+
+      // Slide 22: 電子檔下載
+      {
+        category: "Resources & Download",
+        title: "本專案完整教材電子檔一鍵下載區",
+        render: () => `
+          <div class="grid-2">
+            <div class="card" style="border-top: 4px solid #0284c7;">
+              <div class="card-title blue" style="font-size: 18px;">📄 完整教學手冊與簡報投影片</div>
+              <p>符合正式排版標準（封面、章節目錄、圖表目錄、頁首頁尾、高解析插圖置入、每章頁首開始）。</p>
+              <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                <a href="航運行政人員Excel基礎資料前處理操作手冊.docx" class="btn btn-success" download style="justify-content: center; padding: 12px;">
+                  📥 下載 MS Word 操作手冊 (.docx)
+                </a>
+                <a href="航運行政人員Excel基礎資料前處理教學.pptx" class="btn btn-primary" download style="justify-content: center; padding: 12px;">
+                  📥 下載 MS PowerPoint 簡報檔 (.pptx)
+                </a>
+              </div>
+            </div>
+            <div class="card" style="border-top: 4px solid #10b981;">
+              <div class="card-title green" style="font-size: 18px;">📊 杜撰實戰練習工作表 (Excel)</div>
+              <p>內建原始髒資料 (RawData)、逐步清理公式比對與清洗完成標準解答表。</p>
+              <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                <a href="航運事務資料前處理示範檔_30筆.xlsx" class="btn" style="color: #0f172a; border-color: #059669; justify-content: center; padding: 12px;" download>
+                  📥 下載 30 筆示範檔 (.xlsx)
+                </a>
+                <a href="航運案例情境實戰練習檔_300筆.xlsx" class="btn" style="color: #0f172a; border-color: #0284c7; justify-content: center; padding: 12px;" download>
+                  📥 下載 300 筆多情境練習檔 (.xlsx)
+                </a>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    let autoplayTimer = null;
+    let dataset30 = [];
+    let dataset300 = [];
+    let currentDataTab = '30';
+
+    // 初始化渲染
+    function init() {
+      buildTOC();
+      renderSlide();
+      loadDatasets();
+      document.addEventListener('keydown', handleKeydown);
+    }
+
+    function renderSlide() {
+      const slide = slides[currentSlide];
+      const wrapper = document.getElementById('slideWrapper');
+      
+      wrapper.innerHTML = `
+        <div class="slide-header">
+          <div>
+            <span class="slide-category">${slide.category}</span>
+            <div class="slide-title">${slide.title}</div>
+          </div>
+          <div class="slide-counter">${currentSlide + 1} / ${slides.length}</div>
+        </div>
+        <div class="slide-body">
+          ${slide.render()}
+        </div>
+      `;
+
+      // 更新進度條
+      const pct = ((currentSlide + 1) / slides.length) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+
+      // 觸發資料表渲染
+      if (currentSlide === 20) {
+        setTimeout(renderDataTable, 50);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        renderSlide();
+      } else {
+        stopAutoplay();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < slides.length) {
+        currentSlide = idx;
+        renderSlide();
+        closeDrawer();
+      }
+    }
+
+    function handleKeydown(e) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleAutoplay() {
+      const btn = document.getElementById('btnAutoplay');
+      if (autoplayTimer) {
+        stopAutoplay();
+      } else {
+        autoplayTimer = setInterval(() => {
+          if (currentSlide < slides.length - 1) {
+            nextSlide();
+          } else {
+            goToSlide(0);
+          }
+        }, 5000);
+        btn.innerHTML = '⏸ 停止播放';
+        btn.classList.add('btn-primary');
+      }
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+        const btn = document.getElementById('btnAutoplay');
+        if (btn) {
+          btn.innerHTML = '▶ 自動播放';
+          btn.classList.remove('btn-primary');
+        }
+      }
+    }
+
+    function buildTOC() {
+      const grid = document.getElementById('tocGrid');
+      grid.innerHTML = slides.map((s, idx) => `
+        <div class="toc-card ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">
+          <div class="toc-num">投影片 ${idx + 1} · ${s.category}</div>
+          <div class="toc-title">${s.title}</div>
+        </div>
+      `).join('');
+    }
+
+    function openDrawer() {
+      buildTOC();
+      document.getElementById('drawerModal').classList.add('active');
+    }
+
+    function closeDrawer(e) {
+      if (e && e.target !== e.currentTarget && e.target.tagName !== 'BUTTON') return;
+      document.getElementById('drawerModal').classList.remove('active');
+    }
+
+    // 載入資料集
+    async function loadDatasets() {
+      try {
+        const res30 = await fetch('data/data30.json');
+        if (res30.ok) {
+          const d30 = await res30.json();
+          dataset30 = d30.clean || [];
+        }
+        const res300 = await fetch('data/data300.json');
+        if (res300.ok) {
+          dataset300 = await res300.json();
+        }
+      } catch (err) {
+        console.warn('載入 JSON 資料失敗，使用備用模擬數據', err);
+      }
+    }
+
+    function switchDataTab(tab) {
+      currentDataTab = tab;
+      document.getElementById('btnTab30').className = tab === '30' ? 'btn btn-primary' : 'btn';
+      document.getElementById('btnTab300').className = tab === '300' ? 'btn btn-primary' : 'btn';
+      renderDataTable();
+    }
+
+    function renderDataTable() {
+      const container = document.getElementById('dataTableContainer');
+      const countBadge = document.getElementById('dataCountBadge');
+      if (!container) return;
+
+      const filterText = (document.getElementById('dataSearchInput')?.value || '').toLowerCase().trim();
+      let list = currentDataTab === '30' ? dataset30 : dataset300;
+
+      if (filterText) {
+        list = list.filter(item => Object.values(item).some(val => String(val).toLowerCase().includes(filterText)));
+      }
+
+      countBadge.innerText = `顯示筆數：${list.length} 筆`;
+
+      if (list.length === 0) {
+        container.innerHTML = '<p style="padding: 20px; text-align: center; color: #dc2626;">查無符合條件之資料</p>';
+        return;
+      }
+
+      const keys = Object.keys(list[0]);
+      let html = '<table class="slide-table"><thead><tr>';
+      keys.forEach(k => html += `<th>${k.toUpperCase()}</th>`);
+      html += '</tr></thead><tbody>';
+
+      // 限制前 50 筆加速渲染
+      list.slice(0, 50).forEach(row => {
+        html += '<tr>';
+        keys.forEach(k => html += `<td>${row[k] || ''}</td>`);
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+
+      if (list.length > 50) {
+        html += `<p style="padding: 8px; text-align: center; font-size: 12px; color: #64748b; background: #f8fafc;">(為維護網頁效能，僅預覽前 50 筆資料，完整 300 筆資料請由下方按鈕下載 Excel 活頁簿)</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function filterData() {
+      renderDataTable();
+    }
+
+    // 啟動
+    init();
+  </script>
+</body>
+</html>
